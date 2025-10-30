@@ -1,0 +1,99 @@
+<form (submit)="$event.preventDefault()" class="grid gap-3">
+  <!-- Name Field -->
+  <div class="w-full">
+    <label for="name-field" class="block text-sm font-semibold text-gray-900 mb-3">
+      Name
+      <span class="text-red-500 ml-0.5">*</span>
+    </label>
+    <input
+      id="name-field"
+      name="name-field"
+      type="text"
+      placeholder="Enter your full name"
+      [field]="signupForm.name"
+      class="w-full h-11 px-3 py-3 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-400 shadow-sm hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:border-transparent transition-all disabled:bg-gray-50 disabled:border-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+    />
+    @for (error of signupForm.name().errors(); track error.field) {
+      <p id="name-field-error" class="mt-3 text-sm text-red-600 font-medium" role="alert">
+        {{ error.message }}
+      </p>
+    }
+  </div>
+
+  <!-- Email Field -->
+  <div class="w-full">
+    <label for="email-field" class="block text-sm font-semibold text-gray-900 mb-3">
+      Email
+      <span class="text-red-500 ml-0.5">*</span>
+    </label>
+    <input
+      id="email-field"
+      name="email-field"
+      type="email"
+      placeholder="Enter your email"
+      [field]="signupForm.email"
+      class="w-full h-11 px-3 py-3 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-400 shadow-sm hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:border-transparent transition-all disabled:bg-gray-50 disabled:border-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+    />
+    @for (error of signupForm.email().errors(); track error.field) {
+      <p id="email-field-error" class="mt-3 text-sm text-red-600 font-medium" role="alert">
+        {{ error.message }}
+      </p>
+    }
+  </div>
+
+  <!-- Password Field -->
+  <div class="w-full">
+    <label for="password-field" class="block text-sm font-semibold text-gray-900 mb-3">
+      Password
+      <span class="text-red-500 ml-0.5">*</span>
+    </label>
+    <input
+      id="password-field"
+      name="password-field"
+      type="password"
+      placeholder="At least 8 characters"
+      [field]="signupForm.password"
+      class="w-full h-11 px-3 py-3 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-400 shadow-sm hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:border-transparent transition-all disabled:bg-gray-50 disabled:border-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+    />
+    @for (error of signupForm.password().errors(); track error.field) {
+      <p id="password-field-error" class="mt-3 text-sm text-red-600 font-medium" role="alert">
+        {{ error.message }}
+      </p>
+    }
+  </div>
+
+  <!-- Confirm Password Field -->
+  <div class="w-full">
+    <label for="confirmPassword-field" class="block text-sm font-semibold text-gray-900 mb-3">
+      Confirm Password
+      <span class="text-red-500 ml-0.5">*</span>
+    </label>
+    <input
+      id="confirmPassword-field"
+      name="confirmPassword-field"
+      type="password"
+      placeholder="Re-enter your password"
+      [field]="signupForm.repeatPassword"
+      class="w-full h-11 px-3 py-3 border border-gray-400 rounded-lg text-gray-900 placeholder-gray-400 shadow-sm hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:border-transparent transition-all disabled:bg-gray-50 disabled:border-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+    />
+    @for (error of signupForm.repeatPassword().errors(); track error.field) {
+      <p id="confirmPassword-field-error" class="mt-3 text-sm text-red-600 font-medium" role="alert">
+        {{ error.message }}
+      </p>
+    }
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    [class]="[
+      'w-full py-3 px-4 rounded-lg font-medium text-white transition-all',
+      signupForm().valid()
+        ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer shadow-md active:shadow-sm active:translate-y-0.5'
+        : 'bg-gray-300 cursor-not-allowed'
+    ].join(' ')"
+    [disabled]="signupForm().invalid"
+    type="submit"
+  >
+    Register
+  </button>
+</form>
